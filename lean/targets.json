@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "78be72a06d1c26fa9e8e40eec729ec7d38bf84cffa9ef6faa62bc3cba4852e21",
-      "source": {
-        "revision": "564ea979dd4a031d3797202c5af3d575dbacc6f3",
-        "path": "README.md",
-        "sha256": "b85a7022a360436afaa1c35c7f9f4511af415e88a1fbe18d8f87b5d7946ece6d",
-        "authors": [
-          "Randy Davila"
-        ],
-        "locator": "arXiv:2607.16382v1, §7, Conjecture 21, pp. 12–13",
-        "prior_credit": "Davila credits Theo-Conjecture and gives the path calculation. The pinned Trureturing development refutes the universal conjunction with a twelve-vertex chordal graph."
-      },
       "reading": {
         "en": {
           "statement": "For every finite, nonempty, connected chordal simple graph $G$, Davila conjectured\n$$\n\\operatorname{dmg}(G)=\\operatorname{zdmg}(G)\\le \\left\\lfloor\\frac{\\gamma_c(G)}{2}\\right\\rfloor.\n$$\nHe also asserted that the coefficient $1/2$ is sharp. The paper exhibits paths attaining the bound, and even-order paths with at least four vertices attain $\\operatorname{dmg}(G)=\\operatorname{zdmg}(G)=\\gamma_c(G)/2$ with $\\gamma_c(G)>0$.",
@@ -35,7 +23,43 @@
           "title": "达维拉的弦图僵尸损伤数猜想",
           "value": "形式化反例的连通支配数为三，普通损伤数至少为二。由达维拉的命题 2，其僵尸损伤数也超过所猜想的上界。所引文献仍未解决问题 25 中弦图两种损伤数是否相等的子问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The universal statement includes the singleton and graphs of damage zero. Both games score zero on the singleton and its connected domination number is one. A successful pass scores the departure vertex. Earlier damage persists after capture, and damage from any completed round of an infinite play is included.",
+        "correspondence": {
+          "conclusion": "The universal conjunct asserts dmg(G) = zdmg(G) and zdmg(G) ≤ floor(γc(G)/2). The attainment conjunct asserts that a graph has equal damage numbers and 2·zdmg(G) = γc(G) > 0.",
+          "correspondence": "The frozen Lean proposition is davilaChordalBound ∧ davilaChordalSharpness. The English and Simplified Chinese publication fields agree on the graph domain, rules, inequality direction and positive exact attainment.",
+          "definitions": "Chordality excludes induced cycles of length at least four. A connected dominating set covers all vertices by closed neighborhoods and induces a connected subgraph. Both damage numbers count distinct evader departure vertices over the whole play, under the corresponding legal pursuit rule.",
+          "hypotheses": "The universal conjunct ranges over all finite, nonempty, connected chordal simple graphs. The attainment conjunct asks for a graph in that class with positive connected domination number.",
+          "reviewer": "site-review-TCJV6ro7JTRm2qWNsC0NFA9ru7IO2H6IdrsTRSYiPMo",
+          "scope": "The review covers revision 1 of Lean4Human 482E, including both proposition conjuncts and their published references. The counterexample refutes the half-bound. Problem 25 in §8, p. 14, asks the separate equality classification question.",
+          "source_statement": "Randy Davila, The Zombie Damage Number of a Graph, arXiv:2607.16382v1, §7, Conjecture 21, p. 12. The path calculation on p. 13 explains the sharpness sentence. Section 2 on pp. 4–5 gives the graph conventions, Definition 1 and the comparison of the two damages in Proposition 2."
+        },
+        "dependencies": "FrozenTarget.lean imports Mathlib. Davila's Proposition 2 compares the damage numbers and Theorem 5 supplies path values. The pinned Trureturing files supply the corresponding chordality definition and the universal counterexample.",
+        "domains": "Finite, nonempty, connected, undirected simple graphs. The fixed Lean vertex universe covers all finite graphs up to relabeling by a finite ordinal. Scores, guaranteed bounds and connected domination numbers are natural numbers.",
+        "evidence": {
+          "audit_sha256": "72887cd38d20479f6cfa43abce4228fe1d54cb262b0002071d1c5238b01d886b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f5bebf44cd0e754d0f7a905a592493154d18f6f82427add358f9f9899346089"
+        },
+        "nonvacuity": "An inhabited vertex type supplies starting vertices. Cop and evader passes and the connected graph's geodesic steps make the strategy spaces inhabited. Each score is bounded by the vertex count, the entire vertex set is a connected dominating set, and the four-vertex path gives positive attainment.",
+        "preparer": "site-publication-564ea979dd4a031d3797202c5af3d575dbacc6f3",
+        "reviewer": "site-review-TCJV6ro7JTRm2qWNsC0NFA9ru7IO2H6IdrsTRSYiPMo",
+        "source_sha256": "b85a7022a360436afaa1c35c7f9f4511af415e88a1fbe18d8f87b5d7946ece6d",
+        "target_digest": "78be72a06d1c26fa9e8e40eec729ec7d38bf84cffa9ef6faa62bc3cba4852e21"
+      },
+      "source": {
+        "authors": [
+          "Randy Davila"
+        ],
+        "locator": "arXiv:2607.16382v1, §7, Conjecture 21, pp. 12–13",
+        "path": "README.md",
+        "prior_credit": "Davila credits Theo-Conjecture and gives the path calculation. The pinned Trureturing development refutes the universal conjunction with a twelve-vertex chordal graph.",
+        "revision": "564ea979dd4a031d3797202c5af3d575dbacc6f3",
+        "sha256": "b85a7022a360436afaa1c35c7f9f4511af415e88a1fbe18d8f87b5d7946ece6d"
+      },
+      "state": "ready",
+      "target_digest": "78be72a06d1c26fa9e8e40eec729ec7d38bf84cffa9ef6faa62bc3cba4852e21"
     }
   }
 }
