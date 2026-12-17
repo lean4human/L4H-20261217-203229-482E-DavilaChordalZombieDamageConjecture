@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "On the singleton the cycle requirement is vacuous and its sole vertex is the minimum connected dominating set. The empty set fails domination on any inhabited graph.",
+      "clause": "chordality-and-domination",
+      "conclusion": "The Lean predicates give the source's no-long-induced-cycle condition and the minimum size of a connected closed-neighborhood cover.",
+      "definitions": "An adjacency between vertices in the cycle support whose undirected edge lies outside the cycle edge set is precisely a chord. Dominates uses equality or adjacency, ConnectedDominates requires the induced graph to be connected, and gammaC minimizes the cardinality using Nat.find.",
+      "dependencies": "Mathlib represents simple graphs, induced subgraphs and finite sets. The pinned Dirac.lean definition has the same cycle-chord body.",
+      "hypotheses": "SimpleGraph is irreflexive and symmetric. Connectedness makes the entire finite vertex set a connected dominating set.",
+      "nonvacuity": "The full vertex set provides a feasible cardinality for gammaC.",
+      "quantifiers": "Every simple cycle of length at least four must admit a chord. For domination, each vertex must have some member of the finite set at distance zero or one.",
+      "scope_and_credit": "The domain and domination conventions are in §2, p. 4 of Davila's paper. The exact pinned definition substantiates the Lean chordality correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At coincidence the zombie stays to capture and the ordinary cop may pass to capture. Choosing capture whenever available at coincidence can only lower the cop's score. The coincidence convention therefore preserves the optimal value and supplies a zero-score singleton game.",
+      "clause": "legal-moves-and-strategies",
+      "conclusion": "The pursuer moves first each round. Landing at the evader's vertex terminates the play before the evader acts.",
+      "definitions": "Move permits an edge or a pass. At distinct positions zombie legality requires an edge and a decrease of one in graph distance and allows every such edge. Consecutive recorded round starts recover both players' moves in each completed round.",
+      "dependencies": "The frozen target uses Mathlib graph distance and shortest walks.",
+      "hypotheses": "Connectedness guarantees a first edge on a shortest path at distinct positions. The cop and either evader have the pass available.",
+      "nonvacuity": "Typed legal move choices are total, including the choices used to extend a strategy at unreachable histories.",
+      "quantifiers": "The pursuer chooses a start, the evader sees it before choosing a start, and both can use the entire history of completed rounds. The evader also sees the current pursuer destination.",
+      "scope_and_credit": "Section 2 and Definition 1 describe the source games. The publication makes the history and coincidence conventions explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Passes score. Repeated departures score once. A capture turn scores nothing and leaves past damage counted. An unbounded round index includes all departures of infinite plays.",
+      "clause": "damage-and-optimal-play",
+      "conclusion": "dmg and zdmg use the same payoff and differ in the pursuer's legal moves. The ordinary strategy space contains the zombie's choices, giving dmg ≤ zdmg as in Proposition 2.",
+      "definitions": "Two successive live play states witness a completed move and score the evader's earlier vertex. The finite set deduplicates the vertices. Nat.find obtains the least attainable uniform bound over natural scores.",
+      "dependencies": "Option represents live and terminal states, Finset represents scored vertices, and Nat.find gives the well-defined minimum.",
+      "hypotheses": "Only completed legal departures after a missed capture score. The vertex type is finite and inhabited.",
+      "nonvacuity": "Choose any start and any legal pursuer action in each state. Even infinite plays score at most the number of vertices.",
+      "quantifiers": "An arbitrary natural round index may witness damage. For each threshold one pursuer strategy must guarantee it against every evader strategy.",
+      "scope_and_credit": "The damage convention and optimal payoff follow §2, including Definition 1. Proposition 2 is the cited comparison that turns the ordinary lower bound into a zombie lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton has both damages zero and the half-bound zero. A universal vertex allows immediate capture in either game. For connected domination number three the floored bound is one.",
+      "clause": "universal-equality-and-bound",
+      "conclusion": "This conjunct reproduces the displayed conjecture. The twelve-vertex witness exceeds the proposed bound because its connected domination number is three and both damage numbers are two.",
+      "definitions": "Natural-number division by two gives the floor. The equality uses ordinary damage on the left and zombie damage on the right. The inequality bounds zombie damage by half the minimum connected domination size, rounded down.",
+      "dependencies": "The pinned result proves the negation of its corresponding universal claim using the ordinary lower bound. Davila's Proposition 2 also proves that the zombie half-bound itself fails.",
+      "hypotheses": "Finite, nonempty, connected, chordal and simple. The source imposes neither a lower order beyond nonemptiness nor a positive-damage hypothesis.",
+      "nonvacuity": "Paths and complete graphs belong to the domain, as does the twelve-vertex chordal witness.",
+      "quantifiers": "For every finite inhabited vertex type and connected simple graph on it, chordality implies both assertions. Any finite graph admits an adjacency-preserving relabeling by a finite ordinal in the target universe.",
+      "scope_and_credit": "Credit for the conjecture belongs to Davila, with Theo-Conjecture acknowledged in the source. The prior-solution reference credits the pinned Trureturing development for the twelve-vertex refutation. Problem 25 remains unresolved by these sources.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton cannot witness the doubling equality. An odd path can meet the floored integer bound while falling strictly below the exact ratio one half.",
+      "clause": "positive-sharpness",
+      "conclusion": "For even n ≥ 4, γc(Pₙ) = n−2 and dmg(Pₙ) = zdmg(Pₙ) = n/2−1 by the path calculation. In particular P₄ has γc = 2 and both damage numbers equal one.",
+      "definitions": "Twice the zombie damage equals the connected domination number. Positivity and exact doubling express the attainable coefficient witnessed on even paths.",
+      "dependencies": "Davila's Theorem 5 on p. 6 and the connected domination calculation on p. 13 jointly give the witness.",
+      "hypotheses": "The witness has the same graph conditions as the universal conjunct and requires γc > 0.",
+      "nonvacuity": "The two middle vertices of P₄ induce a connected dominating set and no single vertex dominates. A pursuer starting at a middle vertex limits damage to one, while the evader can start outside the closed neighborhood of any pursuer start and complete a move.",
+      "quantifiers": "There exists a finite, inhabited, connected chordal simple graph with positive connected domination number, equal damage numbers and exact attainment of the coefficient one half.",
+      "scope_and_credit": "The sentence after the display in Conjecture 21 and Davila's follow-up path calculation justify this second conjunct. The refutation of the universal bound leaves the attainment statement true.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f5bebf44cd0e754d0f7a905a592493154d18f6f82427add358f9f9899346089",
+  "repository": "lean4human/L4H-20261217-203229-482E-DavilaChordalZombieDamageConjecture",
+  "reviewer_operation": "site-review-TCJV6ro7JTRm2qWNsC0NFA9ru7IO2H6IdrsTRSYiPMo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 manuscript states the equality and floored half-bound together in Conjecture 21 and appends an explicit sharpness sentence. Its global convention supplies finite simple connected graphs and §2 gives the moves, departure payoff and connected domination parameter. The p. 13 calculation and Theorem 5 derive positive exact attainment on even paths. The published English and Simplified Chinese fields convey that same claim and distinguish the original conjecture and prior solution. The six references below reproduce the administrative publication record, including the Chinese locators and the two explicit roles. The arXiv HTML anchors identify the stated conjecture, proposition and theorem. At the pinned Trureturing commit, DavilaDamageRefutation.lean lines 362–377 give claim and result, and Dirac.lean lines 38–42 give IsChordal. The revision, repository commit and SHA-256 tie the review to the actual publication. The publication faithfully registers the conjecture. The twelve-vertex counterexample makes the full registered proposition false through its universal conjunct, while the attainment conjunct is true.",
+  "source_digest": "b85a7022a360436afaa1c35c7f9f4511af415e88a1fbe18d8f87b5d7946ece6d",
+  "target_id": "proposition"
+}
