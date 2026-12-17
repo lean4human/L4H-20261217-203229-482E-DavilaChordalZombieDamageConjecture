@@ -1,6 +1,7 @@
 -- trureturing-ref: f756fd7a6fd9869b09ad875b9114a42b6a8d663d
 import Target
 import D5.S3.Combinatorics.Graph.Chordal.Reconstruction.PinnedCrossings.PinnedCertificates.Elimination
+import Batteries.Tactic.OpenPrivate
 
 /- The graph and two-round strategy are adapted from the Apache-2.0 Trureturing
    source D5/S3/Combinatorics/Graph/Chordal/DavilaDamageRefutation.lean at the
@@ -183,19 +184,14 @@ private theorem davila482eDominationLower {S : Finset Davila482EVertex}
     exact davila482eDisjointY (f i).val i j hn (hf i) (e.symm ▸ hf j)
   simpa using Fintype.card_le_of_injective f hInj
 
+open private exists_connectedDominates from Target
+
 private theorem davila482eGammaC : gammaC davila482eGraph davila482eGraphConnected = 3 := by
   classical
-  let admissible (k : ℕ) : Prop :=
-    ∃ S : Finset Davila482EVertex,
-      ((∀ v, ∃ u ∈ S, Move davila482eGraph u v) ∧
-        (davila482eGraph.induce (S : Set Davila482EVertex)).Connected) ∧ S.card = k
-  have coreWitness : admissible 3 :=
-    ⟨davila482eCore, ⟨davila482eCoreCover, davila482eCoreConnected⟩, by decide⟩
-  have existsWitness : ∃ k, admissible k := ⟨3, coreWitness⟩
-  change Nat.find existsWitness = 3
+  unfold gammaC
   apply Nat.le_antisymm
-  · exact Nat.find_min' existsWitness coreWitness
-  · obtain ⟨S, ⟨hS, _⟩, hcard⟩ := Nat.find_spec existsWitness
+  · exact Nat.find_min' _ ⟨davila482eCore, ⟨davila482eCoreCover, davila482eCoreConnected⟩, by decide⟩
+  · obtain ⟨S, ⟨hS, _⟩, hcard⟩ := Nat.find_spec (exists_connectedDominates davila482eGraphConnected)
     rw [← hcard]
     exact davila482eDominationLower hS
 
