@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-203229-482E-DavilaChordalZombieDamageConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "78be72a06d1c26fa9e8e40eec729ec7d38bf84cffa9ef6faa62bc3cba4852e21",
+      "source": {
+        "revision": "564ea979dd4a031d3797202c5af3d575dbacc6f3",
+        "path": "README.md",
+        "sha256": "b85a7022a360436afaa1c35c7f9f4511af415e88a1fbe18d8f87b5d7946ece6d",
+        "authors": [
+          "Randy Davila"
+        ],
+        "locator": "arXiv:2607.16382v1, §7, Conjecture 21, pp. 12–13",
+        "prior_credit": "Davila credits Theo-Conjecture and gives the path calculation. The pinned Trureturing development refutes the universal conjunction with a twelve-vertex chordal graph."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every finite, nonempty, connected chordal simple graph $G$, Davila conjectured\n$$\n\\operatorname{dmg}(G)=\\operatorname{zdmg}(G)\\le \\left\\lfloor\\frac{\\gamma_c(G)}{2}\\right\\rfloor.\n$$\nHe also asserted that the coefficient $1/2$ is sharp. The paper exhibits paths attaining the bound, and even-order paths with at least four vertices attain $\\operatorname{dmg}(G)=\\operatorname{zdmg}(G)=\\gamma_c(G)/2$ with $\\gamma_c(G)>0$.",
+          "title": "Davila’s chordal zombie damage conjecture",
+          "value": "The counterexample has connected domination number three and ordinary damage at least two. Davila’s Proposition 2 gives zombie damage above the proposed bound. The chordal equality question in Problem 25 remains open in the cited sources."
+        },
+        "zh": {
+          "statement": "达维拉猜想，对每一个有限、非空、连通的弦简单图 $G$，都有\n$$\n\\operatorname{dmg}(G)=\\operatorname{zdmg}(G)\\le \\left\\lfloor\\frac{\\gamma_c(G)}{2}\\right\\rfloor.\n$$\n他还断言系数 $1/2$ 是最优的。论文用路径图说明上界可以达到。顶点数为偶数且至少为四的路径图满足 $\\operatorname{dmg}(G)=\\operatorname{zdmg}(G)=\\gamma_c(G)/2$，且 $\\gamma_c(G)>0$。",
+          "title": "达维拉的弦图僵尸损伤数猜想",
+          "value": "形式化反例的连通支配数为三，普通损伤数至少为二。由达维拉的命题 2，其僵尸损伤数也超过所猜想的上界。所引文献仍未解决问题 25 中弦图两种损伤数是否相等的子问。"
+        }
+      }
+    }
+  }
 }
